@@ -51,7 +51,3 @@ coverage.xml
 .idea/
 *.swp
 *.swo
-
-# Project specific
-tmp_md_to_xlsx.py
-docs/parkee_test_scenarios.xlsx

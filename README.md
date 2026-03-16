@@ -25,6 +25,21 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+### Environment Configuration
+
+Copy the example environment file and adjust values if needed:
+
+```bash
+cp automation-web/parkee/.env.example automation-web/parkee/.env
+```
+
+Default environment variables (inside `.env.example`):
+
+```
+DEV_URL_RECEPIENT_WEB="https://r.parkee.app"
+STAGING_URL_RECEPIENT_WEB="https://r.parkee.app"
+```
+
 ## How to Run Tests
 
 **All tests:**
@@ -59,14 +74,21 @@ Reports: `reports/report.html`, `reports/log.html`.
 ```
 parkee-online-receipt-test/
 ├── docs/
-│   └── FEATURE_ANALYSIS_AND_TEST_SCENARIOS.md   # Feature analysis, 30 test scenarios, strategy
+│   ├── FEATURE_ANALYSIS_AND_TEST_SCENARIOS.md   # Feature analysis, 30 test scenarios, strategy
+│   └── parkee_test_scenarios.xlsx               # Test scenarios in Excel format
 ├── automation-web/
 │   └── parkee/
-│       ├── TestsSuites/                         # Robot test suites splitting 30+ test cases
-│       ├── pageObject/                          # Page locators and UI actions
+│       ├── TestsSuites/                         # Robot test suites (split into max 15 TC per file)
+│       │   ├── receipt_1_tests.robot             # TC-01 to TC-15
+│       │   └── receipt_2_tests.robot             # TC-22 to TC-30
+│       ├── pageObject/                          # Page locators and UI action keywords
+│       │   └── receipt_page.robot
 │       ├── resources/                           # Reusable config, browsers, timeouts
-│       └── PythonLibrary.py                     # Custom Python functionality
+│       │   └── recources.robot
+│       ├── .env.example                         # Environment variable template
+│       └── PythonLibrary.py                     # Loads .env via python-dotenv
 ├── reports/                                     # Generated reports (git-ignored)
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
@@ -83,9 +105,11 @@ Full scenario list (20–30 cases) and priorities are in `docs/FEATURE_ANALYSIS_
 
 ## Configuration
 
-- **All test-level variables** (like valid receipt URLs, locators, and performance thresholds) are directly stored in the `*** Variables ***` sections within the test suite and page object files.
-- **Environment variables**: Configured through `.env` to define base domains (e.g. `STAGING_URL_RECEPIENT_WEB`) dynamically handled in `recources.robot`.
-- **Timeouts**: Page and Element wait timeouts are located alongside browser instances inside `resources/recources.robot`.
+- **Environment variables**: Copy `automation-web/parkee/.env.example` to `.env` in the same directory. It defines base URLs:
+  - `DEV_URL_RECEPIENT_WEB` — Development receipt web URL.
+  - `STAGING_URL_RECEPIENT_WEB` — Staging receipt web URL (used by default in tests).
+- **Test-level variables** (valid/invalid receipt IDs, URL variants, performance thresholds) are stored directly in the `*** Variables ***` sections of the test suite files.
+- **Timeouts**: Page and element wait timeouts are configured inside `resources/recources.robot`.
 
 ## Best Practices in This Project
 
